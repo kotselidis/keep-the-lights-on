@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the Lights On</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="land">
+  <canvas id="map" role="img" aria-label="Great Britain at night. Regions go dark when power is missing."></canvas>
+  <header>
+    <h1>Keep the Lights On</h1>
+    <p id="said" role="status">Waking up</p>
+  </header>
+  <p id="now" hidden></p>
+</section>
+<main>
+  <section id="plan" class="card">
+    <div class="top"><h2 id="title">&nbsp;</h2><div id="days" role="group" aria-label="Choose a day"></div></div>
+    <p class="key"><span class="k band">what may be needed (8 times out of 10)</span><span class="k line">most likely</span><span class="k bars">power you start</span><span class="k real">how it was</span></p>
+    <svg id="chart" aria-label="Power in gigawatts through the day"></svg>
+    <div id="below">
+      <fieldset id="weather"><legend>What if tomorrow were…</legend>
+        <label>warmer or colder <output id="warmerIs"></output><input id="warmer" type="range" min="-5" max="5" step="0.5" value="0"></label>
+        <label>more or less windy <output id="windIs"></output><input id="wind" type="range" min="0" max="2" step="0.05" value="1"></label>
+        <label>more or less sunny <output id="sunIs"></output><input id="sun" type="range" min="0" max="2" step="0.05" value="1"></label>
+      </fieldset>
+      <section id="result" hidden aria-label="How it went">
+        <h2 id="verdict"></h2>
+        <table><thead><tr><th scope="col">Plan</th><th scope="col">Power</th><th scope="col">Lights out</th><th scope="col">Total</th></tr></thead><tbody id="bills"></tbody></table>
+      </section>
+      <div id="act">
+        <p id="hint">Drag the bars. Each station gives 0.5 GW and runs for four hours.</p>
+        <div id="quick"><button id="yesterday" type="button">As yesterday</button><button id="middle" type="button">Most likely</button><button id="careful" type="button">Cover 90%</button></div>
+        <button id="go" type="button" disabled>Start the day</button>
+      </div>
+    </div>
+  </section>
+</main>
+<section id="machine" class="card" aria-label="What does the work">
+  <div id="who" role="group" aria-label="Who makes the forecast"><button id="cpu" type="button" aria-pressed="false">CPU</button><button id="gpu" type="button" aria-pressed="true">GPU</button></div>
+  <dl id="busy">
+    <dt>CPU</dt><dd><i><b id="cpuBar"></b></i><span id="cpuLoad">…</span></dd>
+    <dt>GPU</dt><dd><i><b id="gpuBar"></b></i><span id="gpuLoad">…</span></dd>
+  </dl>
+  <p id="took"></p>
+  <ul id="software"></ul>
+</section>
+<footer>Power data: <a href="https://www.neso.energy/data-portal">NESO</a>. Weather: <a href="https://open-meteo.com">Open-Meteo</a>. Map: Natural Earth. The prices are made up.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

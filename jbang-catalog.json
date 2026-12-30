@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "lights": {
+      "script-ref": "KeepTheLightsOn.java",
+      "description": "Run Britain's power grid for a real day: drag the weather, read the forecast, start the stations. Quarkus, jitCast with TiRex-2, TornadoVM"
+    }
+  },
+  "templates": {}
+}

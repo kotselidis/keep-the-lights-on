@@ -1,0 +1,36 @@
+:root { color-scheme: dark; --text: #eef0f6; --quiet: #9aa3b8; --amber: #ffbe55; --plan: #5aa9ff; --bad: #ff6a5a; --good: #74dcae; --edge: rgb(255 255 255 / .14); --glass: rgb(13 18 30 / .86); --back: #060912; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--back); color: var(--text); font: 16px/1.45 system-ui, sans-serif; min-height: 100vh; display: grid; grid-template-columns: minmax(300px, 31vw) minmax(0, 1fr) 250px; grid-template-rows: 1fr auto; gap: 0 18px; padding-right: 22px; }
+#land { position: sticky; top: 0; height: 100vh; grid-row: 1 / 3; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; }
+header { position: absolute; left: 26px; top: 20px; right: 0; pointer-events: none; text-shadow: 0 0 8px var(--back), 0 0 16px var(--back); }
+h1 { font-size: 26px; font-weight: 700; letter-spacing: -.01em; } h2 { font-size: 19px; font-weight: 650; }
+#said { color: var(--quiet); max-width: 34ch; }
+#now { position: absolute; left: 26px; bottom: 24px; font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; } #now small { display: block; font-size: 15px; font-weight: 400; color: var(--quiet); } #now.dark small { color: var(--bad); font-weight: 600; }
+.card { background: var(--glass); border: 1px solid var(--edge); border-radius: 12px; padding: 16px 18px; }
+main { padding: 20px 0 12px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+#days { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; color: var(--text); background: rgb(255 255 255 / .05); border: 1px solid var(--edge); border-radius: 9px; padding: 8px 14px; cursor: pointer; }
+button:hover:enabled { border-color: var(--quiet); } button:disabled { opacity: .45; cursor: default; }
+#days button, #quick button { font-size: 14px; padding: 4px 10px; } #days button[aria-pressed=true] { border-color: var(--amber); color: var(--amber); }
+:is(button, input, rect, a):focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 2px; font-size: 14px; color: var(--quiet); }
+.k::before { content: ''; display: inline-block; width: 16px; height: 10px; border-radius: 2px; margin-right: 7px; } .band::before { background: rgb(255 190 85 / .38); } .line::before { height: 2px; background: var(--amber); vertical-align: 4px; } .bars::before { background: rgb(90 169 255 / .4); border-top: 2px solid var(--plan); } .real::before { height: 3px; background: #fff; vertical-align: 3px; }
+#chart { display: block; width: 100%; height: clamp(250px, calc(100vh - 445px), 560px); touch-action: none; user-select: none; overflow: visible; }
+#chart text { fill: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; } #chart .count { fill: #bcdcff; font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #0b1424; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; } #chart .grab { cursor: ns-resize; outline: none; } #chart .grab:focus-visible { stroke: var(--amber); stroke-width: 2; }
+#below { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 158px; gap: 24px; margin-top: 10px; }
+fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; font-weight: 650; margin-bottom: 4px; }
+label { display: grid; grid-template-columns: 1fr auto; font-size: 14px; color: var(--quiet); } output { color: var(--text); font-variant-numeric: tabular-nums; } input[type=range] { grid-column: 1 / 3; width: 100%; accent-color: var(--amber); margin: 2px 0 6px; }
+#act { display: flex; flex-direction: column; gap: 10px; } #hint { font-size: 14px; color: var(--quiet); } #quick { display: flex; gap: 8px; flex-wrap: wrap; }
+#go { background: var(--amber); color: #2a1a00; border-color: transparent; font-weight: 650; font-size: 18px; padding: 11px 20px; margin-top: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 15px; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 5px 0 5px 12px; font-weight: 400; } :is(th, td):first-child { text-align: left; padding-left: 0; } thead th { font-size: 14px; color: var(--quiet); } tbody tr { border-top: 1px solid var(--edge); } tbody tr:first-child { font-weight: 650; } tbody tr:first-child * { font-weight: 650; } td.bad { color: var(--bad); } td.good { color: var(--good); }
+#machine { margin-top: 20px; align-self: start; font-size: 14px; }
+#who { display: flex; border: 1px solid var(--edge); border-radius: 10px; padding: 3px; gap: 3px; } #who button { flex: 1; border: 0; background: none; border-radius: 7px; padding: 5px; color: var(--quiet); font-weight: 600; } #who button[aria-pressed=true] { background: var(--amber); color: #2a1a00; }
+#busy { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin-top: 12px; align-items: center; } #busy dd { margin: 0; display: flex; align-items: center; gap: 10px; } #busy span { width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+#busy i { flex: 1; height: 6px; border-radius: 3px; background: var(--edge); overflow: hidden; } #busy b { display: block; height: 100%; background: var(--text); transform: scaleX(0); transform-origin: left; }
+#took { margin-top: 10px; font-variant-numeric: tabular-nums; } #software { list-style: none; padding: 10px 0 0; margin-top: 10px; border-top: 1px solid var(--edge); } #software li { display: flex; justify-content: space-between; padding: 2px 0; } #software span { color: var(--quiet); }
+footer { grid-column: 2 / 4; font-size: 13px; color: var(--quiet); padding: 0 0 14px; } footer a { color: inherit; }
+[hidden] { display: none !important; }
+@media (max-width: 1150px) { body { grid-template-columns: minmax(240px, 28vw) minmax(0, 1fr); } #machine { grid-column: 2; grid-row: 2; margin: 0 0 12px; } #software { display: flex; flex-wrap: wrap; gap: 0 14px; } #software li { gap: 6px; } footer { grid-column: 2; } #land { grid-row: 1 / 4; } }
+@media (max-width: 760px) { body { display: block; padding: 0; } #land { position: relative; height: 118vw; } main, #machine { margin: 0 12px 12px; padding-top: 0; } #machine { padding: 14px 16px; } #below { grid-template-columns: 1fr; gap: 14px; } #chart { height: 300px; } footer { padding: 0 14px 16px; } .key { gap: 2px 12px; } #now { font-size: 30px; left: 16px; bottom: 10px; } header { left: 16px; top: 14px; } }
